@@ -12,10 +12,11 @@ function weaveall()
         for file in files
             if endswith(file, "jmd")
                 @info "Weaving Document: $(joinpath(root, file))"
-                weave(joinpath(root, file); out_path=:doc, mod=Main)
+                weave(joinpath(root, file); out_path = :doc, mod = Main)
             end
         end
     end
+    return
 end
 
 
@@ -29,8 +30,9 @@ function cleanall()
         for dir in dirs
             if startswith(dir, "jl_")
                 @info "Removing Directory: $(joinpath(root, dir))"
-                rm(joinpath(root, dir); recursive=true, force=true)
+                rm(joinpath(root, dir); recursive = true, force = true)
             end
         end
     end
+    return
 end
